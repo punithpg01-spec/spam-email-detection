@@ -430,31 +430,26 @@ function calculateTFIDF(message) {
     return features;
 }
 
-// Naive Bayes prediction
-function predictEmail(message) {
 
+// Complement Naive Bayes prediction
+function predictEmail(message) {
     const features = calculateTFIDF(message);
 
     const scores = modelData.classes.map((category, classIndex) => {
-
-        let score = modelData.class_log_prior[classIndex];
+        let score = 0;
 
         for (let i = 0; i < features.length; i++) {
-
             score += features[i] *
                 modelData.feature_log_prob[classIndex][i];
-
         }
 
         return score;
-
     });
 
     const bestIndex = scores.indexOf(Math.max(...scores));
 
     return modelData.classes[bestIndex];
 }
-
 // Analyze email
 function analyzeEmail() {
 
